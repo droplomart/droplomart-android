@@ -49,6 +49,7 @@ fun RatingStars(
     showScore: Boolean = true,
     reviewCount: Int? = null
 ) {
+    if (rating <= 0f) return
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),

@@ -142,13 +142,9 @@ class DroploRepository(
         }
 
         // Always upsert curated initial products to ensure up-to-date categories
-        productDao.insertProducts(SeedData.initialProducts)
 
         val count = productDao.getProductCount()
         if (count <= SeedData.initialProducts.size) {
-            couponDao.insertCoupons(SeedData.initialCoupons)
-            productDao.insertReviews(SeedData.initialReviews)
-            productDao.insertQAList(SeedData.initialQAs)
         }
         // Attempt automatic background sync with remote REST API
         fetchAndSyncAllData()
@@ -164,6 +160,7 @@ class DroploRepository(
         val productResult = DroploApiClient.fetchProducts()
         productResult.onSuccess { remoteProducts ->
             if (remoteProducts.isNotEmpty()) {
+                productDao.clearAllProducts()
                 productDao.insertProducts(remoteProducts)
             }
         }

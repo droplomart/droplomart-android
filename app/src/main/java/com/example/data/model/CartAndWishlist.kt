@@ -28,7 +28,7 @@ data class WishlistItem(
     val imageUrl: String,
     val price: Double,
     val originalPrice: Double,
-    val rating: Float = 4.5f,
+    val rating: Float = 0f,
     val stockStatus: String = "In Stock",
     val addedTimestamp: Long = System.currentTimeMillis()
 )
