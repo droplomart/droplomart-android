@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK + AAB
 on:
   push:
     branches: [ main ]
@@ -17,8 +17,9 @@ jobs:
           gradle-version: 9.3.1
       - run: echo "DROPLO_API_KEY=${{ secrets.DROPLO_API_KEY || 'PLACEHOLDER_API_KEY' }}" > .env
       - run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
-      - run: gradle assembleRelease --stacktrace
+      - run: gradle assembleRelease bundleRelease --stacktrace
         env:
+          VERSION_CODE: ${{ github.run_number }}
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
@@ -26,3 +27,7 @@ jobs:
         with:
           name: droplomart-apk
           path: app/build/outputs/apk/release/*.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: droplomart-aab-playstore
+          path: app/build/outputs/bundle/release/*.aab
