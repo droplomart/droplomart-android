@@ -217,7 +217,7 @@ fun DroploTopBar(
                 onValueChange = onSearchQueryChanged,
                 placeholder = {
                     Text(
-                        text = if (isBangla) "যেকোনো পণ্য, ব্র্যান্ড খুঁজুন..." else "Search 10,000+ authentic items...",
+                        text = if (isBangla) "যেকোনো পণ্য, ব্র্যান্ড খুঁজুন..." else "Search products, brands...",
                         style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
