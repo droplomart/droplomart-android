@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -141,8 +142,9 @@ fun ProductDetailScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1.1f)
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
+                        .statusBarsPadding()
+                        .aspectRatio(1f)
+                        .background(Color.White),
                     contentAlignment = Alignment.Center
                 ) {
                     val currentDisplayUrl = images.getOrNull(selectedImageIndex) ?: images.firstOrNull()
@@ -161,7 +163,7 @@ fun ProductDetailScreen(
                                 .crossfade(true)
                                 .build(),
                             contentDescription = product.title,
-                            contentScale = ContentScale.Crop,
+                            contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize()
                         )
                     }
@@ -170,7 +172,8 @@ fun ProductDetailScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 40.dp),
+                            .align(Alignment.TopCenter)
+                            .padding(12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
