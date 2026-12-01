@@ -151,7 +151,7 @@ fun HomeScreen(
                 tag = "ORDER NOW",
                 startColorHex = 0xFF1E3C72,
                 endColorHex = 0xFF2A5298,
-                imageUrl = "https://droplomart.com/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
+                imageUrl = "https://droplomart.com.bd/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
             ),
             HeroBannerItem(
                 id = "banner_2",

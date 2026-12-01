@@ -23,7 +23,7 @@ object SeedData {
             iconName = "child_care",
             itemCount = 2,
             bannerColorHex = 0xFFEC4899,
-            imageUrl = "https://droplomart.com/category/1789309828.png"
+            imageUrl = "https://droplomart.com.bd/category/1789309828.png"
         ),
         CategoryItem(
             id = "5",
@@ -32,7 +32,7 @@ object SeedData {
             iconName = "phone_android",
             itemCount = 15,
             bannerColorHex = 0xFF006C4C,
-            imageUrl = "https://droplomart.com/category/1750917449.jpg"
+            imageUrl = "https://droplomart.com.bd/category/1750917449.jpg"
         ),
         CategoryItem(
             id = "4",
@@ -41,7 +41,7 @@ object SeedData {
             iconName = "style",
             itemCount = 6,
             bannerColorHex = 0xFFF59E0B,
-            imageUrl = "https://droplomart.com/category/1687259245.png"
+            imageUrl = "https://droplomart.com.bd/category/1687259245.png"
         ),
         CategoryItem(
             id = "3",
@@ -50,7 +50,7 @@ object SeedData {
             iconName = "kitchen",
             itemCount = 4,
             bannerColorHex = 0xFF10B981,
-            imageUrl = "https://droplomart.com/category/1687259161.png"
+            imageUrl = "https://droplomart.com.bd/category/1687259161.png"
         ),
         CategoryItem(
             id = "2",
@@ -59,7 +59,7 @@ object SeedData {
             iconName = "spa",
             itemCount = 6,
             bannerColorHex = 0xFFE91E63,
-            imageUrl = "https://droplomart.com/category/1687258461.png"
+            imageUrl = "https://droplomart.com.bd/category/1687258461.png"
         ),
         CategoryItem(
             id = "1",
@@ -68,7 +68,7 @@ object SeedData {
             iconName = "bolt",
             itemCount = 6,
             bannerColorHex = 0xFF3B82F6,
-            imageUrl = "https://droplomart.com/category/1687165234.png"
+            imageUrl = "https://droplomart.com.bd/category/1687165234.png"
         )
     )
 
@@ -101,7 +101,7 @@ object SeedData {
             isFlashDeal = true,
             flashDealEndTime = System.currentTimeMillis() + 86400000L * 2,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/2075931620pro_mainJoyroom%20JR-QP192%2020000mAh%2022.5W%20Fast%20Charging%20Power%20Bank.jpg"
+                "https://droplomart.com.bd/product/images/2075931620pro_mainJoyroom%20JR-QP192%2020000mAh%2022.5W%20Fast%20Charging%20Power%20Bank.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Black", "White"),
@@ -126,7 +126,7 @@ object SeedData {
             isFlashDeal = false,
             flashDealEndTime = 0L,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/310988536pro_mainStainless%20Steel%20Portable%20Door%20Hanger.jpg"
+                "https://droplomart.com.bd/product/images/310988536pro_mainStainless%20Steel%20Portable%20Door%20Hanger.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Silver"),
@@ -151,7 +151,7 @@ object SeedData {
             isFlashDeal = true,
             flashDealEndTime = System.currentTimeMillis() + 86400000L * 2,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
+                "https://droplomart.com.bd/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Black", "Green"),
@@ -176,7 +176,7 @@ object SeedData {
             isFlashDeal = false,
             flashDealEndTime = 0L,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/72501084pro_mainHTC%20AT%20538%20Rechargeable%20Hair%20and%20Beard%20Trimmer%20for%20Men.jpg"
+                "https://droplomart.com.bd/product/images/72501084pro_mainHTC%20AT%20538%20Rechargeable%20Hair%20and%20Beard%20Trimmer%20for%20Men.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Black/Gold"),
@@ -201,7 +201,7 @@ object SeedData {
             isFlashDeal = false,
             flashDealEndTime = 0L,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/709907926pro_mainX808%20RGB%20Wireless%20Astronaut%20Loud%20Portable%20Bluetooth%20Speaker.jpg"
+                "https://droplomart.com.bd/product/images/709907926pro_mainX808%20RGB%20Wireless%20Astronaut%20Loud%20Portable%20Bluetooth%20Speaker.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("White Astronaut"),
@@ -226,7 +226,7 @@ object SeedData {
             isFlashDeal = false,
             flashDealEndTime = 0L,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/1891998690pro_mainMultifunctional%20Electric%20Grinding%20Machine.jpg"
+                "https://droplomart.com.bd/product/images/1891998690pro_mainMultifunctional%20Electric%20Grinding%20Machine.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Silver"),
@@ -251,7 +251,7 @@ object SeedData {
             isFlashDeal = false,
             flashDealEndTime = 0L,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/2109846896pro_mainBAJEAL%20T350%20Wired%20USB%20Gaming%20Keyboard%20%26%20Mouse%20Combo%20for%20PC%20Desktop.jpg"
+                "https://droplomart.com.bd/product/images/2109846896pro_mainBAJEAL%20T350%20Wired%20USB%20Gaming%20Keyboard%20%26%20Mouse%20Combo%20for%20PC%20Desktop.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Black RGB"),
@@ -276,7 +276,7 @@ object SeedData {
             isFlashDeal = true,
             flashDealEndTime = System.currentTimeMillis() + 86400000L * 2,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/1299902337pro_mainLaxasfit%20K10%20Ultra%20Smart%20Watch%20With%20Sim%20Supported.jpg"
+                "https://droplomart.com.bd/product/images/1299902337pro_mainLaxasfit%20K10%20Ultra%20Smart%20Watch%20With%20Sim%20Supported.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Orange Strap", "Black Strap"),
@@ -301,7 +301,7 @@ object SeedData {
             isFlashDeal = true,
             flashDealEndTime = System.currentTimeMillis() + 86400000L * 2,
             imageUrls = listOf(
-                "https://droplomart.com/product/images/1134173016pro_mainHoco%20W35%20Max%20Wireless%20Headphone.jpg"
+                "https://droplomart.com.bd/product/images/1134173016pro_mainHoco%20W35%20Max%20Wireless%20Headphone.jpg"
             ),
             availableSizes = emptyList(),
             availableColors = listOf("Silver", "Black"),

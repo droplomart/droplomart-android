@@ -13,7 +13,7 @@ interface DroploApiService {
 
     /**
      * Fetches products directly from external REST API endpoint:
-     * https://droplomart.com/api/products
+     * https://droplomart.com.bd/api/products
      */
     @GET("api/products")
     suspend fun getProductsRaw(

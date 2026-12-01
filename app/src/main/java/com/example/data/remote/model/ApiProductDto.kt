@@ -77,14 +77,14 @@ data class ApiProductDto(
                 val cleanFileName = trimmedImg.removePrefix("/").removePrefix("category/").removePrefix("product/images/")
                 try {
                     val encoded = URLEncoder.encode(cleanFileName, "UTF-8").replace("+", "%20")
-                    val productImgUrl = "https://droplomart.com/product/images/$encoded"
-                    val categoryImgUrl = "https://droplomart.com/category/$encoded"
+                    val productImgUrl = "https://droplomart.com.bd/product/images/$encoded"
+                    val categoryImgUrl = "https://droplomart.com.bd/category/$encoded"
                     if (!resolvedImages.contains(productImgUrl)) resolvedImages.add(productImgUrl)
                     if (!resolvedImages.contains(categoryImgUrl)) resolvedImages.add(categoryImgUrl)
                 } catch (e: Exception) {
                     val fallback = cleanFileName.replace(" ", "%20")
-                    val productImgUrl = "https://droplomart.com/product/images/$fallback"
-                    val categoryImgUrl = "https://droplomart.com/category/$fallback"
+                    val productImgUrl = "https://droplomart.com.bd/product/images/$fallback"
+                    val categoryImgUrl = "https://droplomart.com.bd/category/$fallback"
                     if (!resolvedImages.contains(productImgUrl)) resolvedImages.add(productImgUrl)
                     if (!resolvedImages.contains(categoryImgUrl)) resolvedImages.add(categoryImgUrl)
                 }

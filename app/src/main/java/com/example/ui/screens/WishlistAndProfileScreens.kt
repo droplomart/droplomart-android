@@ -372,9 +372,9 @@ fun ProfileAndAdminScreen(
                     ProfilePolicyRow(
                         icon = Icons.Default.Policy,
                         title = "Privacy Policy (গোপনীয়তা নীতি)",
-                        url = "https://droplomart.com/privacy-policy",
+                        url = "https://droplomart.com.bd/privacy-policy",
                         onOpen = {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com/privacy-policy"))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com.bd/privacy-policy"))
                             context.startActivity(intent)
                         }
                     )
@@ -384,10 +384,10 @@ fun ProfileAndAdminScreen(
                     ProfilePolicyRow(
                         icon = Icons.Default.Description,
                         title = "Terms & Conditions (শর্তাবলী)",
-                        url = "https://droplomart.com/terms-and-conditions",
+                        url = "https://droplomart.com.bd/terms-and-conditions",
                         onOpen = {
                             try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com/terms-and-conditions")).apply {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com.bd/terms-and-conditions")).apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                                 context.startActivity(intent)
@@ -421,10 +421,10 @@ fun ProfileAndAdminScreen(
                     ProfilePolicyRow(
                         icon = Icons.Default.LocalShipping,
                         title = "Shipping & Delivery Policy (ডেলিভারি নীতি)",
-                        url = "https://droplomart.com/shipping-policy",
+                        url = "https://droplomart.com.bd/shipping-policy",
                         onOpen = {
                             try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com/shipping-policy")).apply {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com.bd/shipping-policy")).apply {
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 }
                                 context.startActivity(intent)
@@ -465,11 +465,11 @@ fun ProfileAndAdminScreen(
                         color = Color.White.copy(alpha = 0.7f)
                     )
                     Text(
-                        text = "https://droplomart.com",
+                        text = "https://droplomart.com.bd",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                         color = Color(0xFF66BB6A),
                         modifier = Modifier.clickable {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com"))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://droplomart.com.bd"))
                             context.startActivity(intent)
                         }
                     )

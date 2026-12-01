@@ -52,10 +52,10 @@ data class ApiCategoryDto(
                 val cleanPath = candidateImg.removePrefix("/").removePrefix("category/")
                 try {
                     val encoded = URLEncoder.encode(cleanPath, "UTF-8").replace("+", "%20")
-                    "https://droplomart.com/category/$encoded"
+                    "https://droplomart.com.bd/category/$encoded"
                 } catch (e: Exception) {
                     val fallback = cleanPath.replace(" ", "%20")
-                    "https://droplomart.com/category/$fallback"
+                    "https://droplomart.com.bd/category/$fallback"
                 }
             }
         }

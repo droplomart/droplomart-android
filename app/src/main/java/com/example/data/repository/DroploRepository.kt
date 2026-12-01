@@ -61,7 +61,7 @@ class DroploRepository(
                 tag = "ORDER NOW",
                 startColorHex = 0xFF1E3C72,
                 endColorHex = 0xFF2A5298,
-                imageUrl = "https://droplomart.com/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
+                imageUrl = "https://droplomart.com.bd/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
             ),
             com.example.data.model.HeroBannerItem(
                 id = "banner_2",
@@ -736,7 +736,7 @@ class DroploRepository(
                     current = current.copy(
                         steadfastConsignmentId = data!!.consignmentId!!,
                         courierName = data.courierName ?: "DroploMart Delivery",
-                        steadfastTrackingCode = if (data.consignmentId.isNotBlank()) "https://droplomart.com/track" else ""
+                        steadfastTrackingCode = if (data.consignmentId.isNotBlank()) "https://droplomart.com.bd/track" else ""
                     )
                     hasChanges = true
                 }

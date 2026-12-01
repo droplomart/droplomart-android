@@ -27,15 +27,15 @@ data class ApiSliderDto(
     fun resolveImageUrl(): String {
         val candidateImg = (imageUrl ?: sliderImage ?: bannerImage ?: image ?: imagePath ?: "").trim()
         return when {
-            candidateImg.isBlank() -> "https://droplomart.com/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
+            candidateImg.isBlank() -> "https://droplomart.com.bd/product/images/363565557pro_mainRecrsi%20RE-NY060%20200%20Hours%20Bluetooth%20Neckband.jpg"
             candidateImg.startsWith("http://") || candidateImg.startsWith("https://") -> candidateImg
             else -> {
                 val cleanPath = candidateImg.removePrefix("/")
                 try {
                     val encoded = URLEncoder.encode(cleanPath, "UTF-8").replace("+", "%20").replace("%2F", "/")
-                    "https://droplomart.com/$encoded"
+                    "https://droplomart.com.bd/$encoded"
                 } catch (e: Exception) {
-                    "https://droplomart.com/$cleanPath"
+                    "https://droplomart.com.bd/$cleanPath"
                 }
             }
         }

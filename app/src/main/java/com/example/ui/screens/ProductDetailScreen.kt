@@ -729,11 +729,12 @@ fun ProductDetailScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(46.dp)
-                        .testTag("detail_add_to_cart_btn")
+                        .testTag("detail_add_to_cart_btn"),
+                    contentPadding = PaddingValues(horizontal = 8.dp)
                 ) {
                     Icon(Icons.Default.AddShoppingCart, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Add to Cart", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    Text("Add to Cart", fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1, softWrap = false)
                 }
 
                 // Buy Now (Fast Checkout)
@@ -747,11 +748,12 @@ fun ProductDetailScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(46.dp)
-                        .testTag("detail_buy_now_btn")
+                        .testTag("detail_buy_now_btn"),
+                    contentPadding = PaddingValues(horizontal = 8.dp)
                 ) {
                     Icon(Icons.Default.FlashOn, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Buy Now", fontWeight = FontWeight.Black, fontSize = 13.sp)
+                    Text("Buy Now", fontWeight = FontWeight.Black, fontSize = 13.sp, maxLines = 1, softWrap = false)
                 }
             }
         }

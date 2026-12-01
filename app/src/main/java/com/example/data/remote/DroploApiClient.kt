@@ -30,23 +30,23 @@ import javax.net.ssl.X509TrustManager
 object DroploApiClient {
 
     private const val TAG = "DroploApiClient"
-    const val BASE_URL = "https://droplomart.com/"
+    const val BASE_URL = "https://droplomart.com.bd/"
     val ENDPOINTS = listOf(
-        "https://droplomart.com/api/products",
-        "https://droplomart.com/api/products?limit=100",
-        "https://droplomart.com/api/v1/products"
+        "https://droplomart.com.bd/api/products",
+        "https://droplomart.com.bd/api/products?limit=100",
+        "https://droplomart.com.bd/api/v1/products"
     )
 
     val CATEGORY_ENDPOINTS = listOf(
-        "https://droplomart.com/api/get/all/category",
-        "https://droplomart.com/api/get/categories",
-        "https://droplomart.com/api/categories"
+        "https://droplomart.com.bd/api/get/all/category",
+        "https://droplomart.com.bd/api/get/categories",
+        "https://droplomart.com.bd/api/categories"
     )
 
     val SLIDER_ENDPOINTS = listOf(
-        "https://droplomart.com/api/sliders",
-        "https://droplomart.com/api/banners",
-        "https://droplomart.com/api/get/sliders"
+        "https://droplomart.com.bd/api/sliders",
+        "https://droplomart.com.bd/api/banners",
+        "https://droplomart.com.bd/api/get/sliders"
     )
 
     val moshi: Moshi = Moshi.Builder()
@@ -150,7 +150,7 @@ object DroploApiClient {
     }
 
     /**
-     * Fetches the product list from https://droplomart.com
+     * Fetches the product list from https://droplomart.com.bd
      * Uses Moshi first, with complete JSONObject parsing fallback to prevent any schema mismatches.
      */
     suspend fun fetchProducts(): Result<List<Product>> = withContext(Dispatchers.IO) {
@@ -295,9 +295,9 @@ object DroploApiClient {
                             val cleanFileName = name.trim().removePrefix("/").removePrefix("category/").removePrefix("product/images/")
                             try {
                                 val encoded = URLEncoder.encode(cleanFileName, "UTF-8").replace("+", "%20")
-                                "https://droplomart.com/product/images/$encoded"
+                                "https://droplomart.com.bd/product/images/$encoded"
                             } catch (e: Exception) {
-                                "https://droplomart.com/product/images/${cleanFileName.replace(" ", "%20")}"
+                                "https://droplomart.com.bd/product/images/${cleanFileName.replace(" ", "%20")}"
                             }
                         }
                     }
@@ -360,8 +360,8 @@ object DroploApiClient {
 
     /**
      * Fetches live Categories from Laravel API routes:
-     * - https://droplomart.com/api/get/all/category
-     * - https://droplomart.com/api/get/categories
+     * - https://droplomart.com.bd/api/get/all/category
+     * - https://droplomart.com.bd/api/get/categories
      */
     suspend fun fetchCategories(): Result<List<com.example.data.model.CategoryItem>> = withContext(Dispatchers.IO) {
         val apiKey = getSecureApiKey()
@@ -429,7 +429,7 @@ object DroploApiClient {
     private fun fetchWebsiteCategoryCounts(): Map<String, Int> {
         return try {
             val req = Request.Builder()
-                .url("https://droplomart.com")
+                .url("https://droplomart.com.bd")
                 .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36")
                 .build()
             val resp = okHttpClient.newCall(req).execute()
@@ -511,10 +511,10 @@ object DroploApiClient {
                             val cleanPath = rawImg.trim().removePrefix("/").removePrefix("category/")
                             try {
                                 val encoded = URLEncoder.encode(cleanPath, "UTF-8").replace("+", "%20")
-                                "https://droplomart.com/category/$encoded"
+                                "https://droplomart.com.bd/category/$encoded"
                             } catch (e: Exception) {
                                 val fallback = cleanPath.replace(" ", "%20")
-                                "https://droplomart.com/category/$fallback"
+                                "https://droplomart.com.bd/category/$fallback"
                             }
                         }
                     }
@@ -559,8 +559,8 @@ object DroploApiClient {
 
     /**
      * Fetches live Sliders / Banners from Laravel API routes:
-     * - https://droplomart.com/api/sliders
-     * - https://droplomart.com/api/banners
+     * - https://droplomart.com.bd/api/sliders
+     * - https://droplomart.com.bd/api/banners
      */
     suspend fun fetchSliders(): Result<List<com.example.data.remote.model.ApiSliderDto>> = withContext(Dispatchers.IO) {
         val apiKey = getSecureApiKey()
@@ -605,7 +605,7 @@ object DroploApiClient {
      * Submits a real live customer order to DroploMart backend server:
      * 1. Maintains session cookies
      * 2. Retrieves CSRF token from droplomart.com
-     * 3. Adds cart items to server session (https://droplomart.com/add/to/cart/details/page/{productId})
+     * 3. Adds cart items to server session (https://droplomart.com.bd/add/to/cart/details/page/{productId})
      * 4. Posts confirmed order with all array fields (id[], qty[], total[], size[], color[], indqty[], indprice[])
      * 5. Captures the generated live invoice code (e.g. DROPLO3244) from the admin server response
      */
@@ -646,7 +646,7 @@ object DroploApiClient {
         try {
             // Step 1: Initialize session and extract CSRF token from checkout or home
             val initReq = Request.Builder()
-                .url("https://droplomart.com/checkout")
+                .url("https://droplomart.com.bd/checkout")
                 .header("User-Agent", userAgent)
                 .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
                 .get()
@@ -658,7 +658,7 @@ object DroploApiClient {
 
             if (csrfToken.isBlank()) {
                 val homeReq = Request.Builder()
-                    .url("https://droplomart.com")
+                    .url("https://droplomart.com.bd")
                     .header("User-Agent", userAgent)
                     .get()
                     .build()
@@ -686,9 +686,9 @@ object DroploApiClient {
                     }
 
                     val addCartReq = Request.Builder()
-                        .url("https://droplomart.com/add/to/cart/details/page/$targetProductId")
+                        .url("https://droplomart.com.bd/add/to/cart/details/page/$targetProductId")
                         .header("User-Agent", userAgent)
-                        .header("Referer", "https://droplomart.com/checkout")
+                        .header("Referer", "https://droplomart.com.bd/checkout")
                         .post(formBuilder.build())
                         .build()
 
@@ -707,7 +707,7 @@ object DroploApiClient {
             // Step 3: Refresh checkout page to get final valid token
             try {
                 val checkoutReq = Request.Builder()
-                    .url("https://droplomart.com/checkout")
+                    .url("https://droplomart.com.bd/checkout")
                     .header("User-Agent", userAgent)
                     .get()
                     .build()
@@ -721,7 +721,7 @@ object DroploApiClient {
                 Log.w(TAG, "Error refreshing checkout token", e)
             }
 
-            // Step 4: Confirm order to live DroploMart backend (https://droplomart.com/customer/order/confirm)
+            // Step 4: Confirm order to live DroploMart backend (https://droplomart.com.bd/customer/order/confirm)
             val paymentTypeVal = when (paymentMethod) {
                 com.example.data.model.PaymentMethod.CASH_ON_DELIVERY -> "cod"
                 else -> "advance"
@@ -778,10 +778,10 @@ object DroploApiClient {
             }
 
             val orderReq = Request.Builder()
-                .url("https://droplomart.com/customer/order/confirm")
+                .url("https://droplomart.com.bd/customer/order/confirm")
                 .header("User-Agent", userAgent)
-                .header("Referer", "https://droplomart.com/checkout")
-                .header("Origin", "https://droplomart.com")
+                .header("Referer", "https://droplomart.com.bd/checkout")
+                .header("Origin", "https://droplomart.com.bd")
                 .post(confirmForm.build())
                 .build()
 
@@ -1025,10 +1025,10 @@ object DroploApiClient {
     /**
      * Checks the live status of an order from the DroploMart backend server
      * Supports:
-     * - Web route: https://droplomart.com/track-order/{orderNumber}
-     * - API route: https://droplomart.com/api/orders/{order_id}/status
-     * - Web route: https://droplomart.com/order-received/{order_id}
-     * - Web route: https://droplomart.com/order/track?order_number=...
+     * - Web route: https://droplomart.com.bd/track-order/{orderNumber}
+     * - API route: https://droplomart.com.bd/api/orders/{order_id}/status
+     * - Web route: https://droplomart.com.bd/order-received/{order_id}
+     * - Web route: https://droplomart.com.bd/order/track?order_number=...
      * - Admin tables & JSON API endpoints
      */
     suspend fun fetchLiveOrderStatus(
@@ -1045,76 +1045,76 @@ object DroploApiClient {
             val candidateUrls = mutableListOf<String>()
 
             // 1. Direct API routes with multiple headers & query params
-            candidateUrls.add("https://droplomart.com/api/orders/$orderKey/status?apikey=$apiKey&api_key=$apiKey")
+            candidateUrls.add("https://droplomart.com.bd/api/orders/$orderKey/status?apikey=$apiKey&api_key=$apiKey")
             if (numOnly.isNotBlank() && numOnly != orderKey) {
-                candidateUrls.add("https://droplomart.com/api/orders/$numOnly/status?apikey=$apiKey&api_key=$apiKey")
+                candidateUrls.add("https://droplomart.com.bd/api/orders/$numOnly/status?apikey=$apiKey&api_key=$apiKey")
             }
-            candidateUrls.add("https://droplomart.com/api/orders/$orderKey/status")
+            candidateUrls.add("https://droplomart.com.bd/api/orders/$orderKey/status")
             if (numOnly.isNotBlank() && numOnly != orderKey) {
-                candidateUrls.add("https://droplomart.com/api/orders/$numOnly/status")
+                candidateUrls.add("https://droplomart.com.bd/api/orders/$numOnly/status")
             }
 
             // 2. Direct Web & Customer Tracking Routes from Laravel routes
-            candidateUrls.add("https://droplomart.com/track-order/$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/track-order/$orderKey")
             if (numOnly.isNotBlank() && numOnly != orderKey) {
-                candidateUrls.add("https://droplomart.com/track-order/$numOnly")
+                candidateUrls.add("https://droplomart.com.bd/track-order/$numOnly")
             }
-            candidateUrls.add("https://droplomart.com/order-received/$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/order-received/$orderKey")
             if (numOnly.isNotBlank() && numOnly != orderKey) {
-                candidateUrls.add("https://droplomart.com/order-received/$numOnly")
+                candidateUrls.add("https://droplomart.com.bd/order-received/$numOnly")
             }
 
-            candidateUrls.add("https://droplomart.com/order/track?order_number=$orderKey")
-            candidateUrls.add("https://droplomart.com/order/track?invoice_no=$orderKey")
-            candidateUrls.add("https://droplomart.com/order/track?order_id=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/order/track?order_number=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/order/track?invoice_no=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/order/track?order_id=$orderKey")
             if (cleanPhone.isNotBlank()) {
-                candidateUrls.add("https://droplomart.com/order/track?phone=$cleanPhone&order_id=$orderKey")
-                candidateUrls.add("https://droplomart.com/customer/order/track?phone=$cleanPhone&order_id=$orderKey")
+                candidateUrls.add("https://droplomart.com.bd/order/track?phone=$cleanPhone&order_id=$orderKey")
+                candidateUrls.add("https://droplomart.com.bd/customer/order/track?phone=$cleanPhone&order_id=$orderKey")
             }
 
             // 3. Admin status tables & search pages (Cancel, Shipped, Processing, Hold, Delivered, Today)
-            candidateUrls.add("https://droplomart.com/order-cancel?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/orders-cancel?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/cancel_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/cancel-orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/customer-orders-cancel?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/orders/cancel?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/order-cancel?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders-cancel?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/cancel_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/cancel-orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/customer-orders-cancel?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders/cancel?search=$orderKey")
             if (numOnly.isNotBlank()) {
-                candidateUrls.add("https://droplomart.com/order-cancel?search=$numOnly")
-                candidateUrls.add("https://droplomart.com/orders-cancel?search=$numOnly")
-                candidateUrls.add("https://droplomart.com/cancel_orders?search=$numOnly")
-                candidateUrls.add("https://droplomart.com/customer-orders-cancel?search=$numOnly")
+                candidateUrls.add("https://droplomart.com.bd/order-cancel?search=$numOnly")
+                candidateUrls.add("https://droplomart.com.bd/orders-cancel?search=$numOnly")
+                candidateUrls.add("https://droplomart.com.bd/cancel_orders?search=$numOnly")
+                candidateUrls.add("https://droplomart.com.bd/customer-orders-cancel?search=$numOnly")
             }
-            candidateUrls.add("https://droplomart.com/order-cancel")
-            candidateUrls.add("https://droplomart.com/orders-cancel")
-            candidateUrls.add("https://droplomart.com/cancel_orders")
-            candidateUrls.add("https://droplomart.com/cancel-orders")
-            candidateUrls.add("https://droplomart.com/customer-orders-cancel")
+            candidateUrls.add("https://droplomart.com.bd/order-cancel")
+            candidateUrls.add("https://droplomart.com.bd/orders-cancel")
+            candidateUrls.add("https://droplomart.com.bd/cancel_orders")
+            candidateUrls.add("https://droplomart.com.bd/cancel-orders")
+            candidateUrls.add("https://droplomart.com.bd/customer-orders-cancel")
 
-            candidateUrls.add("https://droplomart.com/today_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/today-orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/today_orders")
+            candidateUrls.add("https://droplomart.com.bd/today_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/today-orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/today_orders")
 
-            candidateUrls.add("https://droplomart.com/orders-shipped?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/shipped_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/shipped-orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/courier_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/orders/shipped?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/shipped_orders")
+            candidateUrls.add("https://droplomart.com.bd/orders-shipped?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/shipped_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/shipped-orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/courier_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders/shipped?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/shipped_orders")
 
-            candidateUrls.add("https://droplomart.com/orders-processing?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/processing_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/processing-orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/orders/processing?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/processing_orders")
+            candidateUrls.add("https://droplomart.com.bd/orders-processing?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/processing_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/processing-orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders/processing?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/processing_orders")
 
-            candidateUrls.add("https://droplomart.com/orders-hold?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/hold_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/orders-delivered?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/complete_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/delivered_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/all_orders?search=$orderKey")
-            candidateUrls.add("https://droplomart.com/orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders-hold?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/hold_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders-delivered?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/complete_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/delivered_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/all_orders?search=$orderKey")
+            candidateUrls.add("https://droplomart.com.bd/orders?search=$orderKey")
 
             var serverContacted = false
             var explicitNotFoundFromServer = false
